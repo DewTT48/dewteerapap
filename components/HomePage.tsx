@@ -5,6 +5,7 @@ import Footer from '@/components/Footer'
 import HeroSection from '@/components/HeroSection'
 import Navbar from '@/components/Navbar'
 import ServicesSection from '@/components/ServicesSection'
+import SlidePreviewSection from '@/components/SlidePreviewSection'
 import StatsStrip from '@/components/StatsStrip'
 import { usePersona } from '@/components/PersonaProvider'
 
@@ -17,6 +18,7 @@ export default function HomePage() {
       <HeroSection persona={persona} onPersonaChange={setPersona} />
       <StatsStrip />
       <ServicesSection />
+      <SlidePreviewSection />
       <ContactSection persona={persona} />
       <Footer />
     </main>
