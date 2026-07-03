@@ -52,15 +52,21 @@ a {
 .slide-fullscreen-frame:fullscreen {
   border: 0;
   border-radius: 0;
+  display: grid;
+  place-items: center;
   background: #000;
+  padding: clamp(12px, 2vw, 32px);
 }
 
-.slide-fullscreen-frame:fullscreen > div {
-  min-height: 100vh;
+.slide-fullscreen-frame:fullscreen .slide-viewport {
+  width: min(100vw, 177.7778vh);
+  max-width: min(100vw, 177.7778vh);
+  max-height: 100vh;
 }
 
 .slide-fullscreen-frame:fullscreen img {
-  max-height: 100vh;
+  height: 100%;
+  width: 100%;
 }
 
 @supports (word-break: auto-phrase) {

@@ -23,6 +23,9 @@ export default function SlideDeckViewer({ deck }: SlideDeckViewerProps) {
     setCurrentPage(Math.min(deck.previewPages, Math.max(1, page)))
   }
 
+  const goPrev = () => goToPage(currentPage - 1)
+  const goNext = () => goToPage(currentPage + 1)
+
   const toggleFullscreen = async () => {
     const slideFrame = slideFrameRef.current
     if (!slideFrame) return
@@ -43,6 +46,34 @@ export default function SlideDeckViewer({ deck }: SlideDeckViewerProps) {
     document.addEventListener('fullscreenchange', syncFullscreenState)
     return () => document.removeEventListener('fullscreenchange', syncFullscreenState)
   }, [])
+
+  useEffect(() => {
+    const preloadPages = [currentPage - 1, currentPage + 1].filter(
+      (page) => page >= 1 && page <= deck.previewPages
+    )
+
+    preloadPages.forEach((page) => {
+      const image = new window.Image()
+      image.src = assetPath(getSlideImagePath(deck.slug, page))
+    })
+  }, [currentPage, deck.previewPages, deck.slug])
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault()
+        goToPage(currentPage - 1)
+      }
+
+      if (event.key === 'ArrowRight' || event.key === ' ') {
+        event.preventDefault()
+        goToPage(currentPage + 1)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [currentPage])
 
   return (
     <main className="min-h-screen bg-bg px-5 py-8 text-text transition-colors duration-300 lg:px-8">
@@ -72,37 +103,39 @@ export default function SlideDeckViewer({ deck }: SlideDeckViewerProps) {
 
           <div
             ref={slideFrameRef}
-            className="slide-fullscreen-frame group relative overflow-hidden rounded-[28px] border border-border bg-black shadow-soft"
+            className="slide-fullscreen-frame group relative mx-auto w-full max-w-[1280px] overflow-hidden rounded-[28px] border border-border bg-black shadow-soft"
           >
-            <div className="flex min-h-[calc(100vh-250px)] items-center justify-center">
+            <div className="slide-viewport relative mx-auto aspect-video w-full max-w-[1280px] overflow-hidden bg-black">
               <img
+                key={`${deck.slug}-${currentPage}`}
                 src={assetPath(getSlideImagePath(deck.slug, currentPage))}
                 alt={`${deck.title} หน้า ${currentPage}`}
-                className="h-full max-h-[calc(100vh-250px)] w-full object-contain"
+                className="h-full w-full object-contain"
                 loading={currentPage <= 2 ? 'eager' : 'lazy'}
+                decoding="async"
               />
             </div>
 
             <button
               type="button"
-              onClick={() => goToPage(currentPage - 1)}
+              onClick={goPrev}
               disabled={!canGoPrev}
-              className="absolute left-4 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/40 text-white shadow-soft backdrop-blur transition hover:-translate-x-0.5 hover:bg-black/55 disabled:pointer-events-none disabled:opacity-0"
+              className="absolute left-4 top-1/2 z-20 grid size-12 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/45 text-white shadow-soft backdrop-blur transition hover:-translate-x-0.5 hover:bg-black/60 disabled:pointer-events-none disabled:opacity-0"
               aria-label="สไลด์ก่อนหน้า"
             >
               <ChevronLeft size={24} />
             </button>
             <button
               type="button"
-              onClick={() => goToPage(currentPage + 1)}
+              onClick={goNext}
               disabled={!canGoNext}
-              className="absolute right-4 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/40 text-white shadow-soft backdrop-blur transition hover:translate-x-0.5 hover:bg-black/55 disabled:pointer-events-none disabled:opacity-0"
+              className="absolute right-4 top-1/2 z-20 grid size-12 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/45 text-white shadow-soft backdrop-blur transition hover:translate-x-0.5 hover:bg-black/60 disabled:pointer-events-none disabled:opacity-0"
               aria-label="สไลด์ถัดไป"
             >
               <ChevronRight size={24} />
             </button>
 
-            <div className="absolute bottom-4 right-4">
+            <div className="absolute bottom-4 right-4 z-20">
               <button
                 type="button"
                 onClick={toggleFullscreen}
@@ -117,7 +150,7 @@ export default function SlideDeckViewer({ deck }: SlideDeckViewerProps) {
           <div className="mt-5 flex items-center justify-between gap-3">
             <button
               type="button"
-              onClick={() => goToPage(currentPage - 1)}
+              onClick={goPrev}
               disabled={!canGoPrev}
               className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-3 text-sm font-bold text-text shadow-soft transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45"
             >
@@ -126,7 +159,7 @@ export default function SlideDeckViewer({ deck }: SlideDeckViewerProps) {
             </button>
             <button
               type="button"
-              onClick={() => goToPage(currentPage + 1)}
+              onClick={goNext}
               disabled={!canGoNext}
               className="inline-flex items-center gap-2 rounded-full bg-orange px-5 py-3 text-sm font-bold text-white shadow-[0_18px_38px_var(--accent-shadow)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45"
             >
