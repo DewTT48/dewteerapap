@@ -7,6 +7,7 @@ export type TeachingSlideDeck = {
   previewPages: number
   coverPage: number
   description: string
+  titleLines?: string[]
 }
 
 export const teachingSlideDecks: TeachingSlideDeck[] = [
@@ -18,7 +19,8 @@ export const teachingSlideDecks: TeachingSlideDeck[] = [
     sourceUrl: 'https://dewtt48.github.io/JD-to-HR/',
     previewPages: 12,
     coverPage: 1,
-    description: 'ตัวอย่างเวิร์กช็อปที่พาอ่าน JD แล้วเชื่อมไปสู่งาน HR ทั้งระบบ'
+    description: 'ตัวอย่างเวิร์กช็อปที่พาอ่าน JD แล้วเชื่อมไปสู่งาน HR ทั้งระบบ',
+    titleLines: ['เข้าใจงาน HR ทั้งระบบได้', 'จาก JD ฉบับเดียว']
   },
   {
     slug: 'from-hr-admin',
@@ -27,7 +29,8 @@ export const teachingSlideDecks: TeachingSlideDeck[] = [
     sourceLabel: 'PDF preview',
     previewPages: 17,
     coverPage: 1,
-    description: 'มุมมอง HRBP Essentials สำหรับคนทำงาน HR ที่อยากยกระดับบทบาท'
+    description: 'มุมมอง HRBP Essentials สำหรับคนทำงาน HR ที่อยากยกระดับบทบาท',
+    titleLines: ['From HR Admin', 'to Business Partner']
   },
   {
     slug: 'career-resilience',
@@ -37,7 +40,8 @@ export const teachingSlideDecks: TeachingSlideDeck[] = [
     sourceUrl: 'https://dewtt48.github.io/career-resilience-AI-era/',
     previewPages: 10,
     coverPage: 1,
-    description: 'แนวคิด Career Resilience เพื่อเตรียมตัวทำงานในยุค AI'
+    description: 'แนวคิด Career Resilience เพื่อเตรียมตัวทำงานในยุค AI',
+    titleLines: ['สร้างเกราะให้อาชีพ', 'ในวันที่ AI เปลี่ยนการทำงาน']
   },
   {
     slug: 'ai-type',
@@ -57,7 +61,8 @@ export const teachingSlideDecks: TeachingSlideDeck[] = [
     sourceUrl: 'https://dewtt48.github.io/hr-ai-workflow/',
     previewPages: 12,
     coverPage: 1,
-    description: 'จากงาน HR จริง สู่ logic ที่พร้อมต่อยอดเป็น AI Workflow'
+    description: 'จากงาน HR จริง สู่ logic ที่พร้อมต่อยอดเป็น AI Workflow',
+    titleLines: ['ฝึกสร้าง AI Workflow แรก', 'ของคุณ']
   },
   {
     slug: 'ai-agent-quest',
@@ -67,7 +72,8 @@ export const teachingSlideDecks: TeachingSlideDeck[] = [
     sourceUrl: 'https://dewtt48.github.io/AI-Agent-Quest/',
     previewPages: 6,
     coverPage: 1,
-    description: 'ตัวอย่าง quest ที่พาเปลี่ยน workflow ให้เป็น AI Agent prototype'
+    description: 'ตัวอย่าง quest ที่พาเปลี่ยน workflow ให้เป็น AI Agent prototype',
+    titleLines: ['เปลี่ยน Workflow งาน HR ของคุณ', 'ให้กลายเป็น AI Agent']
   }
 ]
 

@@ -49,6 +49,20 @@ a {
   overflow-wrap: anywhere;
 }
 
+.slide-fullscreen-frame:fullscreen {
+  border: 0;
+  border-radius: 0;
+  background: #000;
+}
+
+.slide-fullscreen-frame:fullscreen > div {
+  min-height: 100vh;
+}
+
+.slide-fullscreen-frame:fullscreen img {
+  max-height: 100vh;
+}
+
 @supports (word-break: auto-phrase) {
   .thai-text {
     word-break: auto-phrase;

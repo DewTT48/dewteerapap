@@ -6,7 +6,7 @@ import { fadeUp, stagger } from '@/components/motion'
 import { getSlideImagePath, teachingSlideDecks } from '@/data/teachingSlides'
 import { assetPath } from '@/lib/asset-path'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Images } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 
 export default function SlidePreviewSection() {
@@ -44,22 +44,16 @@ export default function SlidePreviewSection() {
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                     loading={index < 3 ? 'eager' : 'lazy'}
                   />
-                  <div className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full bg-white/92 px-3 py-1.5 text-xs font-extrabold text-text shadow-soft backdrop-blur">
-                    <Images size={14} />
-                    {deck.previewPages} หน้า preview
-                  </div>
                 </div>
                 <div className="p-5">
                   <div className="mb-3 flex items-center justify-between gap-3">
-                    <span className="rounded-full bg-orange/10 px-3 py-1 text-xs font-extrabold text-orange">
-                      {deck.type}
-                    </span>
+                    <span className="h-1.5 w-10 rounded-full bg-orange/70" aria-hidden="true" />
                     <span className="grid size-9 shrink-0 place-items-center rounded-full bg-orange/10 text-orange transition group-hover:translate-x-1">
                       <ArrowUpRight size={17} />
                     </span>
                   </div>
                   <h3 className="text-xl font-black leading-tight text-text">
-                    <ThaiText text={deck.title} />
+                    {deck.titleLines ? <LineBreakText lines={deck.titleLines} /> : <ThaiText text={deck.title} />}
                   </h3>
                   <p className="mt-3 text-sm leading-7 text-muted">
                     <ThaiText text={deck.description} />
