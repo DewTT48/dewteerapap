@@ -58,6 +58,14 @@ a {
   padding: clamp(12px, 2vw, 32px);
 }
 
+.slide-fullscreen-overlay {
+  display: none;
+}
+
+.slide-fullscreen-frame:fullscreen .slide-fullscreen-overlay {
+  display: flex;
+}
+
 .slide-fullscreen-frame:fullscreen .slide-viewport {
   width: min(100vw, 177.7778vh);
   max-width: min(100vw, 177.7778vh);
