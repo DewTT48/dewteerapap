@@ -14,7 +14,18 @@ const notoSansThai = Noto_Sans_Thai({
 export const metadata: Metadata = {
   title: 'Dew Teerapap | Modern HR x AI Workflow Designer',
   description:
-    'ธีรภาพ ตระการผล (พี่ดิว) ผู้ช่วยองค์กรและทีม HR ออกแบบการทำงานกับ AI, HR Workflow, Training และ Consulting'
+    'ธีรภาพ ตระการผล (พี่ดิว) ผู้ช่วยองค์กรและทีม HR ออกแบบการทำงานกับ AI, HR Workflow, Training และ Consulting',
+  applicationName: 'Dew Teerapap',
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'Dew'
+  },
+  icons: {
+    icon: [{ url: '/icon.png', sizes: '512x512', type: 'image/png' }],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }]
+  }
 }
 
 export default function RootLayout({
